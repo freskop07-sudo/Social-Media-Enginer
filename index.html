@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Social Content Engine — AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--surface:#141414;--card:#1a1a1a;--card2:#222;
+  --border:rgba(255,255,255,0.08);--borderh:rgba(255,255,255,0.18);
+  --accent:#FF4D00;--adim:rgba(255,77,0,0.12);--aborder:rgba(255,77,0,0.3);
+  --green:#3dbe77;--blue:#4D9EFF;
+  --text:#f0f0f0;--muted:#888;--muted2:#444;
+  --r:12px;--rs:8px;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;padding:2rem 1rem 5rem}
+.wrap{max-width:780px;margin:0 auto}
+
+/* Header */
+.badge{display:inline-block;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);background:var(--adim);border:.5px solid var(--aborder);padding:4px 12px;border-radius:20px;margin-bottom:1rem}
+h1{font-family:'Syne',sans-serif;font-size:clamp(24px,5vw,38px);font-weight:800;line-height:1.05}
+h1 em{color:var(--accent);font-style:normal}
+.tagline{font-size:14px;color:var(--muted);margin-top:.5rem;font-weight:300;margin-bottom:2rem}
+
+/* Sections */
+.section{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem}
+.slabel{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem;display:flex;align-items:center;gap:8px}
+.slabel::after{content:'';flex:1;height:.5px;background:var(--border)}
+.slabel-note{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted2);font-family:'DM Sans',sans-serif;font-size:10px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea{background:var(--card);border:.5px solid var(--border);border-radius:var(--rs);padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .15s}
+.field textarea{resize:none;line-height:1.55}
+.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted2)}
+.kw{position:relative}
+.kw input{padding-right:76px}
+.ktog{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500}
+.ktog:hover{color:var(--text)}
+.khint{font-size:11px;color:var(--muted2);margin-top:4px}
+.khint a{color:var(--accent);text-decoration:none}
+
+/* Pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:6px 13px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:.5px solid var(--border);background:transparent;color:var(--muted);transition:all .15s;user-select:none}
+.pill:hover{border-color:var(--borderh);color:var(--text)}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill.blue.on{background:var(--blue);border-color:var(--blue)}
+
+/* Upload zones */
+.uzone{border:1px dashed var(--borderh);border-radius:var(--rs);padding:1rem .5rem;text-align:center;cursor:pointer;transition:all .2s;position:relative;min-height:90px;display:flex;align-items:center;justify-content:center}
+.uzone:hover{border-color:var(--accent);background:var(--adim)}
+.uzone.has-file{border-style:solid;border-color:var(--accent);padding:0;overflow:hidden}
+.uzone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.u-icon{font-size:18px;margin-bottom:4px}
+.u-text{font-size:12px;color:var(--muted)}
+.u-sub{font-size:10px;color:var(--muted2);margin-top:2px}
+.u-img{width:100%;height:90px;object-fit:cover;display:block}
+.u-clear{position:absolute;top:5px;right:5px;width:22px;height:22px;background:rgba(0,0,0,.75);border:.5px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.u-clear:hover{background:rgba(200,50,50,.85)}
+.uhint{font-size:11px;color:var(--muted2);margin-top:8px;line-height:1.5}
+
+/* Prompt generator */
+.pgen-result{margin-top:10px;background:var(--card);border:.5px solid var(--border);border-radius:var(--rs);padding:12px 14px;display:none}
+.pgen-label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.pgen-text{font-size:13px;color:var(--text);line-height:1.6;word-break:break-word}
+
+/* Buttons */
+.btn-primary{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:var(--rs);background:var(--accent);border:none;cursor:pointer;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;transition:opacity .15s;margin-top:10px}
+.btn-primary:hover{opacity:.85}
+.btn-primary:disabled{opacity:.35;cursor:not-allowed}
+.btn-outline{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:6px;font-size:11px;font-weight:500;border:.5px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-outline.ok{border-color:var(--green);color:var(--green)}
+.btn-gen{width:100%;margin-top:1.25rem;padding:14px;border-radius:var(--r);background:var(--accent);border:none;cursor:pointer;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;transition:opacity .15s,transform .1s;display:flex;align-items:center;justify-content:center;gap:9px}
+.btn-gen:hover{opacity:.88}
+.btn-gen:active{transform:scale(.99)}
+.btn-gen:disabled{opacity:.3;cursor:not-allowed;transform:none}
+
+/* Spinners */
+.spin{width:14px;height:14px;flex-shrink:0;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.spin-sm{width:12px;height:12px;border:1.5px solid rgba(255,77,0,.2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Error */
+.errbox{margin-top:.75rem;padding:.9rem 1rem;background:rgba(255,60,60,.08);border:.5px solid rgba(255,60,60,.25);border-radius:var(--rs);color:#ff7070;font-size:13px;line-height:1.5;display:none}
+
+/* Progress */
+.progress{display:none;margin-top:1.25rem;background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:1.25rem}
+.prog-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.prog-steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--muted2);flex-shrink:0;transition:all .3s}
+.step.active .sdot{background:var(--accent);box-shadow:0 0 8px rgba(255,77,0,.5);animation:pulse 1s ease-in-out infinite}
+.step.active{color:var(--text)}
+.step.done .sdot{background:var(--green)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* History panel */
+.hist-empty{font-size:13px;color:var(--muted2);padding:.5rem 0}
+.hist-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:.5px solid var(--border);border-radius:var(--rs);margin-bottom:7px;cursor:pointer;transition:border-color .15s}
+.hist-item:hover{border-color:var(--borderh)}
+.hist-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
+.hist-date{font-size:11px;color:var(--muted2)}
+.hist-del{padding:3px 8px;border-radius:4px;font-size:11px;border:.5px solid var(--border);background:transparent;color:var(--muted2);cursor:pointer;transition:all .15s}
+.hist-del:hover{border-color:rgba(255,60,60,.4);color:#ff7070}
+
+/* Results */
+.results{margin-top:2rem;display:none}
+.res-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:8px}
+.res-title{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.res-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Post Card */
+.post-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px;transition:border-color .2s}
+.post-card:hover{border-color:var(--borderh)}
+.pimg-wrap{position:relative;width:100%;background:var(--card);overflow:hidden}
+.pimg-wrap.sq{aspect-ratio:1/1}
+.pimg-wrap.vert{aspect-ratio:9/16}
+.pimg-wrap.land{aspect-ratio:16/9}
+.pimg-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.pimg-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:200px}
+.img-err{font-size:11px;color:#ff7070;text-align:center;padding:0 1rem}
+.img-dl{position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(0,0,0,.65);border:.5px solid rgba(255,255,255,.15);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;text-decoration:none}
+.img-dl:hover{background:rgba(0,0,0,.9)}
+.fmt-badge{position:absolute;top:10px;left:10px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:4px}
+.fc{background:rgba(255,77,0,.85);color:#fff}
+.fr{background:rgba(120,90,255,.85);color:#fff}
+.fs{background:rgba(50,200,100,.75);color:#fff}
+.fp{background:rgba(50,150,255,.75);color:#fff}
+.pbody{padding:1.1rem 1.25rem}
+.pmeta{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap}
+.day-tag{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:rgba(255,255,255,.05);color:var(--muted)}
+.time-tag{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-left:auto}
+.pcopy{font-size:14px;color:var(--text);line-height:1.65;margin-bottom:10px;outline:none;border-radius:4px;padding:4px;transition:background .15s;min-height:20px}
+.pcopy:focus{background:var(--card2);box-shadow:0 0 0 1px var(--accent)}
+.pcopy-hint{font-size:10px;color:var(--muted2);margin-bottom:6px;display:none}
+.pcopy:focus+.pcopy-hint,.pcopy:hover+.pcopy-hint{display:block}
+.pvisual{font-size:12px;color:var(--muted);font-style:italic;border-left:2px solid var(--accent);padding-left:10px;margin-bottom:10px;line-height:1.5}
+.hashtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.htag{font-size:11px;font-weight:500;color:var(--accent);background:var(--adim);padding:2px 9px;border-radius:4px}
+.pfoot{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}
+
+/* Instagram Mockup Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .2s;padding:1rem}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-phone{background:#000;border-radius:44px;border:2px solid #333;width:320px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.mp-notch{height:28px;background:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mp-notch-bar{width:80px;height:5px;background:#222;border-radius:4px}
+.mp-screen{background:#000;overflow-y:auto;flex:1}
+.ig-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #1a1a1a}
+.ig-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.ig-name{font-size:13px;font-weight:600;color:#fff;flex:1}
+.ig-more{color:#888;font-size:18px;line-height:1}
+.ig-img{width:100%;aspect-ratio:1/1;background:#111;overflow:hidden}
+.ig-img.vert{aspect-ratio:9/16}
+.ig-img img{width:100%;height:100%;object-fit:cover}
+.ig-actions{padding:10px 14px 6px;display:flex;gap:14px}
+.ig-action svg{stroke:#fff;width:22px;height:22px}
+.ig-likes{padding:0 14px 6px;font-size:12px;font-weight:600;color:#fff}
+.ig-copy{padding:0 14px 6px;font-size:12px;color:#fff;line-height:1.5}
+.ig-copy strong{font-weight:600}
+.ig-tags{padding:0 14px 10px;font-size:12px;color:var(--blue);line-height:1.7}
+.ig-time{padding:0 14px 14px;font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.05em}
+.mp-home{height:24px;background:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mp-home-bar{width:100px;height:3px;background:#333;border-radius:2px}
+.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;background:rgba(255,255,255,.1);border:.5px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;transition:background .15s}
+.modal-close:hover{background:rgba(255,255,255,.2)}
+
+.divider{height:.5px;background:var(--border);margin:1.5rem 0}
+.footer{text-align:center;margin-top:3rem;font-size:11px;color:var(--muted2)}
+.footer span{color:var(--accent)}
+@media(max-width:520px){.g2,.g3{grid-template-columns:1fr}.full{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="margin-bottom:2rem">
+  <div class="badge">Portfolio Project 01 — V4</div>
+  <h1>Social Content <em>Engine</em></h1>
+  <p class="tagline">Copy + imágenes con IA · Editor integrado · Historial · Mockup Instagram</p>
+</header>
+
+<!-- API Keys -->
+<div class="section">
+  <div class="slabel">API Keys</div>
+  <div class="g2">
+    <div class="field">
+      <label>Anthropic API Key</label>
+      <div class="kw"><input type="password" id="anthropicKey" placeholder="sk-ant-api03-..."/><button class="ktog" onclick="toggleKey('anthropicKey',this)">mostrar</button></div>
+      <p class="khint"><a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+    </div>
+    <div class="field">
+      <label>fal.ai API Key</label>
+      <div class="kw"><input type="password" id="falKey" placeholder="xxxxxxxx-xxxx-..."/><button class="ktog" onclick="toggleKey('falKey',this)">mostrar</button></div>
+      <p class="khint"><a href="https://fal.ai/dashboard/keys" target="_blank">fal.ai/dashboard/keys</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Historial -->
+<div class="section" id="histSection">
+  <div class="slabel">Historial de campañas <span class="slabel-note" id="histCount"></span></div>
+  <div id="histList"><p class="hist-empty">Aún no hay campañas guardadas. Genera tu primera campaña abajo.</p></div>
+</div>
+
+<!-- Brand -->
+<div class="section">
+  <div class="slabel">Datos de la marca</div>
+  <div class="g2">
+    <div class="field"><label>Nombre de la marca</label><input type="text" id="brandName" placeholder="Ej: Studio Norte"/></div>
+    <div class="field"><label>Estilo visual</label><input type="text" id="visualStyle" placeholder="Ej: oscuro, editorial, urbano"/></div>
+    <div class="field full"><label>Producto o servicio principal</label><input type="text" id="product" placeholder="Ej: ropa urbana de edición limitada para jóvenes de 18-30"/></div>
+    <div class="field full">
+      <label>Industria (múltiple)</label>
+      <div class="pills" id="industryGroup">
+        <div class="pill" onclick="togglePill(this)">Moda / Streetwear</div>
+        <div class="pill" onclick="togglePill(this)">Restaurante / Food</div>
+        <div class="pill" onclick="togglePill(this)">Fitness / Wellness</div>
+        <div class="pill" onclick="togglePill(this)">Tecnología</div>
+        <div class="pill" onclick="togglePill(this)">Música / Entretenimiento</div>
+        <div class="pill" onclick="togglePill(this)">Viajes / Lifestyle</div>
+        <div class="pill" onclick="togglePill(this)">E-commerce</div>
+        <div class="pill" onclick="togglePill(this)">Belleza / Cosmética</div>
+        <div class="pill" onclick="togglePill(this)">Gaming</div>
+        <div class="pill" onclick="togglePill(this)">Arte / Diseño</div>
+      </div>
+    </div>
+    <div class="field full">
+      <label>Tono de comunicación (múltiple)</label>
+      <div class="pills" id="toneGroup">
+        <div class="pill on" onclick="togglePill(this)">Atrevido</div>
+        <div class="pill" onclick="togglePill(this)">Cercano</div>
+        <div class="pill" onclick="togglePill(this)">Inspirador</div>
+        <div class="pill" onclick="togglePill(this)">Profesional</div>
+        <div class="pill" onclick="togglePill(this)">Divertido</div>
+        <div class="pill" onclick="togglePill(this)">Minimalista</div>
+        <div class="pill" onclick="togglePill(this)">Educativo</div>
+        <div class="pill" onclick="togglePill(this)">Provocador</div>
+      </div>
+    </div>
+    <div class="field full">
+      <label>Redes sociales</label>
+      <div class="pills" id="netGroup">
+        <div class="pill on" onclick="togglePill(this)">Instagram</div>
+        <div class="pill" onclick="togglePill(this)">TikTok</div>
+        <div class="pill" onclick="togglePill(this)">LinkedIn</div>
+        <div class="pill" onclick="togglePill(this)">Twitter/X</div>
+      </div>
+    </div>
+    <div class="field full">
+      <label>Formato de imagen</label>
+      <div class="pills" id="formatGroup">
+        <div class="pill blue on" onclick="selectFormat(this,'square_hd','sq')">Cuadrado — Feed 1:1</div>
+        <div class="pill blue" onclick="selectFormat(this,'portrait_16_9','vert')">Vertical — Story / Reel 9:16</div>
+        <div class="pill blue" onclick="selectFormat(this,'landscape_16_9','land')">Horizontal — LinkedIn 16:9</div>
+      </div>
+    </div>
+    <div class="field full"><label>Contexto adicional (opcional)</label><textarea id="ctx" rows="3" placeholder="Promoción activa, lanzamiento, evento próximo..."></textarea></div>
+  </div>
+</div>
+
+<!-- Referencias -->
+<div class="section">
+  <div class="slabel">Imágenes de referencia <span class="slabel-note">(hasta 6 — opcional)</span></div>
+  <div class="g3" style="margin-bottom:8px">
+    <div class="field"><label>Producto / marca</label><div class="uzone" id="zone0" onclick="triggerUpload(0)"><input type="file" id="fi0" accept="image/*" onchange="handleUpload(0,this)"/><div id="zc0"><div class="u-icon">📦</div><div class="u-text">Producto</div><div class="u-sub">JPG PNG WEBP</div></div></div></div>
+    <div class="field"><label>Estilo visual</label><div class="uzone" id="zone1" onclick="triggerUpload(1)"><input type="file" id="fi1" accept="image/*" onchange="handleUpload(1,this)"/><div id="zc1"><div class="u-icon">🎨</div><div class="u-text">Estilo</div><div class="u-sub">JPG PNG WEBP</div></div></div></div>
+    <div class="field"><label>Modelo / persona</label><div class="uzone" id="zone2" onclick="triggerUpload(2)"><input type="file" id="fi2" accept="image/*" onchange="handleUpload(2,this)"/><div id="zc2"><div class="u-icon">🧍</div><div class="u-text">Modelo</div><div class="u-sub">JPG PNG WEBP</div></div></div></div>
+    <div class="field"><label>Color / paleta</label><div class="uzone" id="zone3" onclick="triggerUpload(3)"><input type="file" id="fi3" accept="image/*" onchange="handleUpload(3,this)"/><div id="zc3"><div class="u-icon">🎨</div><div class="u-text">Paleta</div><div class="u-sub">JPG PNG WEBP</div></div></div></div>
+    <div class="field"><label>Locación / fondo</label><div class="uzone" id="zone4" onclick="triggerUpload(4)"><input type="file" id="fi4" accept="image/*" onchange="handleUpload(4,this)"/><div id="zc4"><div class="u-icon">🏙️</div><div class="u-text">Fondo</div><div class="u-sub">JPG PNG WEBP</div></div></div></div>
+    <div class="field"><label>Referencia libre</label><div class="uzone" id="zone5" onclick="triggerUpload(5)"><input type="file" id="fi5" accept="image/*" onchange="handleUpload(5,this)"/><div id="zc5"><div class="u-icon">📷</div><div class="u-text">Extra</div><div class="u-sub">JPG PNG WEBP</div></div></div></div>
+  </div>
+  <p class="uhint">La primera imagen actúa como referencia principal. Cuantas más subas, más fiel será el estilo visual generado.</p>
+</div>
+
+<!-- Prompt Generator -->
+<div class="section">
+  <div class="slabel">Generador de prompts</div>
+  <div class="field">
+    <label>Describe lo que quieres visualizar</label>
+    <textarea id="promptDesc" rows="3" placeholder="Ej: una persona joven con ropa urbana en una ciudad de noche, luces de neón, estética cinematográfica..."></textarea>
+  </div>
+  <button class="btn-primary" id="pgenBtn" onclick="generatePrompt()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+    Generar prompt
+  </button>
+  <div class="pgen-result" id="pgenResult">
+    <div class="pgen-label">Prompt optimizado para FLUX Dev</div>
+    <div class="pgen-text" id="pgenText"></div>
+    <button class="btn-outline" id="pgenCopyBtn" onclick="copyPrompt()" style="margin-top:10px">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copiar prompt
+    </button>
+  </div>
+</div>
+
+<!-- Generate -->
+<button class="btn-gen" id="genBtn" onclick="generate()">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+  Generar semana de contenido
+</button>
+<div id="errBox" class="errbox"></div>
+
+<!-- Progress -->
+<div class="progress" id="progressWrap">
+  <div class="prog-title">Generando tu campaña</div>
+  <div class="prog-steps">
+    <div class="step" id="step1"><div class="sdot"></div><span>Creando copy y estrategia con Claude</span></div>
+    <div class="step" id="step2"><div class="sdot"></div><span>Generando imágenes con FLUX Dev (<span id="imgCount">0</span>/7)</span></div>
+    <div class="step" id="step3"><div class="sdot"></div><span>Guardando campaña en historial</span></div>
+  </div>
+</div>
+
+<!-- Results -->
+<div class="results" id="results">
+  <div class="divider"></div>
+  <div class="res-header">
+    <div class="res-title" id="resTitle">7 posts generados</div>
+    <div class="res-actions">
+      <button class="btn-outline" onclick="exportTxt()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        .txt
+      </button>
+      <button class="btn-outline" id="zipBtn" onclick="exportZip()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar ZIP
+      </button>
+    </div>
+  </div>
+  <div id="postsWrap"></div>
+</div>
+
+<!-- Instagram Mockup Modal -->
+<div class="modal-overlay" id="mockupModal" onclick="closeMockup(event)">
+  <div class="modal-phone" id="mockupPhone">
+    <button class="modal-close" onclick="closeMockupBtn()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="mp-notch"><div class="mp-notch-bar"></div></div>
+    <div class="mp-screen" id="mockupScreen"></div>
+    <div class="mp-home"><div class="mp-home-bar"></div></div>
+  </div>
+</div>
+
+<footer class="footer">
+  Construido con <span>Claude API</span> + <span>fal.ai FLUX Dev</span> · AI Creative Technologist Portfolio
+</footer>
+</div>
+
+<script>
+// ── State ──
+let posts = [];
+let postImages = [];
+let refImages = [null,null,null,null,null,null];
+let imageSize = 'square_hd';
+let imageAspect = 'sq';
+let campaigns = [];
+let savedAnthropicKey = '';
+let savedFalKey = '';
+
+// ── Init ──
+function init() {
+  try { campaigns = JSON.parse(localStorage.getItem('sce_campaigns') || '[]'); } catch(e) { campaigns = []; }
+  renderHistory();
+}
+
+// ── Keys ──
+function toggleKey(id,btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type==='password'?'text':'password';
+  btn.textContent = inp.type==='password'?'mostrar':'ocultar';
+}
+
+// ── Pills ──
+function togglePill(el) { el.classList.toggle('on'); }
+function getPills(gid) { return [...document.querySelectorAll(`#${gid} .pill.on`)].map(p=>p.textContent.trim()); }
+function selectFormat(el,size,aspect) {
+  document.querySelectorAll('#formatGroup .pill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  imageSize = size; imageAspect = aspect;
+}
+
+// ── Upload ──
+function triggerUpload(i) { document.getElementById('fi'+i).click(); }
+function handleUpload(i,input) {
+  const file = input.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    refImages[i] = e.target.result;
+    const zone = document.getElementById('zone'+i);
+    zone.classList.add('has-file');
+    document.getElementById('zc'+i).innerHTML = `
+      <img src="${e.target.result}" class="u-img" alt="ref"/>
+      <div class="u-clear" onclick="clearUpload(event,${i})">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>`;
+  };
+  r.readAsDataURL(file);
+}
+function clearUpload(e,i) {
+  e.stopPropagation(); refImages[i]=null;
+  const zone=document.getElementById('zone'+i); zone.classList.remove('has-file');
+  const icons=['📦','🎨','🧍','🎨','🏙️','📷'];
+  const names=['Producto','Estilo','Modelo','Paleta','Fondo','Extra'];
+  document.getElementById('zc'+i).innerHTML=`<div class="u-icon">${icons[i]}</div><div class="u-text">${names[i]}</div><div class="u-sub">JPG PNG WEBP</div>`;
+  document.getElementById('fi'+i).value='';
+}
+
+// ── History ──
+function renderHistory() {
+  const list = document.getElementById('histList');
+  const count = document.getElementById('histCount');
+  if(!campaigns.length){
+    list.innerHTML='<p class="hist-empty">Aún no hay campañas guardadas. Genera tu primera campaña abajo.</p>';
+    count.textContent=''; return;
+  }
+  count.textContent=`— ${campaigns.length} guardada${campaigns.length>1?'s':''}`;
+  list.innerHTML = campaigns.slice().reverse().map((c,ri)=>{
+    const i = campaigns.length-1-ri;
+    const d = new Date(c.date).toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'});
+    return `<div class="hist-item" onclick="loadCampaign(${i})">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--accent);flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <div class="hist-name">${c.brand}</div>
+      <div class="hist-date">${d}</div>
+      <button class="hist-del" onclick="deleteCampaign(event,${i})">eliminar</button>
+    </div>`;
+  }).join('');
+}
+
+function saveCampaign(brand,data,images) {
+  const c = { brand, date: Date.now(), posts: data, images };
+  campaigns.push(c);
+  try { localStorage.setItem('sce_campaigns', JSON.stringify(campaigns)); } catch(e){}
+  renderHistory();
+}
+
+function loadCampaign(i) {
+  const c = campaigns[i];
+  posts = c.posts; postImages = c.images || [];
+  document.getElementById('resTitle').textContent = `${c.brand} — ${new Date(c.date).toLocaleDateString('es-ES')}`;
+  renderAllCards();
+  document.getElementById('results').style.display='block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function deleteCampaign(e,i) {
+  e.stopPropagation();
+  if(!confirm('¿Eliminar esta campaña del historial?')) return;
+  campaigns.splice(i,1);
+  try { localStorage.setItem('sce_campaigns', JSON.stringify(campaigns)); } catch(e){}
+  renderHistory();
+}
+
+// ── Prompt Generator ──
+async function generatePrompt() {
+  const aKey = document.getElementById('anthropicKey').value.trim();
+  const desc = document.getElementById('promptDesc').value.trim();
+  if(!aKey){alert('Introduce tu API Key de Anthropic primero.');return;}
+  if(!desc){alert('Describe lo que quieres visualizar.');return;}
+  const btn=document.getElementById('pgenBtn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span> Generando...';
+  document.getElementById('pgenResult').style.display='none';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':aKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:400,messages:[{role:'user',content:`You are an expert prompt engineer for FLUX Dev AI image generation. Convert this description into a highly optimized, detailed English prompt. Include: subject, lighting, composition, color palette, mood, camera style, technical quality tags. Be specific and rich in visual detail. Description: "${desc}". Respond with ONLY the prompt text, nothing else.`}]})
+    });
+    const d=await res.json();
+    const txt=d.content.map(b=>b.text||'').join('').trim();
+    document.getElementById('pgenText').textContent=txt;
+    document.getElementById('pgenResult').style.display='block';
+  } catch(e){alert('Error: '+e.message);}
+  btn.disabled=false;
+  btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg> Generar prompt';
+}
+function copyPrompt() {
+  const t=document.getElementById('pgenText').textContent;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=document.getElementById('pgenCopyBtn');
+    b.innerHTML='✓ Copiado';b.classList.add('ok');
+    setTimeout(()=>{b.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar prompt';b.classList.remove('ok');},2000);
+  });
+}
+
+// ── Steps ──
+function setStep(n){for(let i=1;i<=3;i++){const el=document.getElementById('step'+i);el.classList.remove('active','done');if(i<n)el.classList.add('done');else if(i===n)el.classList.add('active');}}
+
+// ── Main Generate ──
+async function generate() {
+  const aKey=document.getElementById('anthropicKey').value.trim();
+  const fKey=document.getElementById('falKey').value.trim();
+  const brand=document.getElementById('brandName').value.trim();
+  const prod=document.getElementById('product').value.trim();
+  const vis=document.getElementById('visualStyle').value.trim();
+  const ctx=document.getElementById('ctx').value.trim();
+  const inds=getPills('industryGroup');
+  const tones=getPills('toneGroup');
+  const nets=getPills('netGroup');
+  const errBox=document.getElementById('errBox');
+  errBox.style.display='none';
+  if(!aKey){showErr('Introduce tu API Key de Anthropic.');return;}
+  if(!fKey){showErr('Introduce tu API Key de fal.ai.');return;}
+  if(!brand||!prod){showErr('Rellena nombre de marca y producto.');return;}
+  if(!tones.length){showErr('Selecciona al menos un tono.');return;}
+  if(!nets.length){showErr('Selecciona al menos una red social.');return;}
+
+  savedAnthropicKey=aKey; savedFalKey=fKey;
+
+  const btn=document.getElementById('genBtn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span> Generando...';
+  document.getElementById('results').style.display='none';
+  document.getElementById('progressWrap').style.display='block';
+  setStep(1);
+
+  const refCtx=refImages.filter(Boolean).length>0?`\n- Visual reference images: ${refImages.filter(Boolean).length} uploaded (match their aesthetic precisely in image_prompt)`:'';
+  const aspectDesc=imageAspect==='sq'?'square 1:1 feed':imageAspect==='vert'?'vertical 9:16 story/reel':'horizontal 16:9 landscape';
+
+  const prompt=`You are an expert social media strategist. Generate exactly 7 posts for a full week for brand "${brand}".
+Brand: ${prod} | Industries: ${inds.join(', ')||'General'} | Tone: ${tones.join(', ')} | Networks: ${nets.join(', ')} | Visual style: ${vis||'modern editorial'}${refCtx}${ctx?`\nContext: ${ctx}`:''}
+Respond ONLY with a valid JSON array of 7 objects. No text, no backticks. Pure JSON starting with [.
+Each: {"dia":"Lunes","formato":"Carrusel","red":"${nets[0]||'Instagram'}","copy":"2-4 sentences in Spanish, ${tones.join('+')} tone, ready to post","idea_visual":"1 sentence visual description in Spanish","image_prompt":"Detailed English FLUX Dev prompt for ${aspectDesc} image. Subject, lighting, composition, color palette matching '${vis||'modern editorial'}', mood, camera style, quality tags. Photorealistic. No text overlays.","hashtags":["tag1","tag2","tag3","tag4","tag5"],"hora":"18:00"}
+Vary formats: Carrusel/Reel/Story/Post. Copy always in Spanish.`;
+
+  try {
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':aKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:4000,messages:[{role:'user',content:prompt}]})
+    });
+    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||`HTTP ${r.status}`);}
+    const d=await r.json();
+    const raw=d.content.map(b=>b.text||'').join('').trim().replace(/```json|```/g,'').trim();
+    posts=JSON.parse(raw);
+    postImages=new Array(posts.length).fill(null);
+  } catch(e){showErr('Error generando copy: '+e.message);resetBtn();return;}
+
+  // Step 2 — Images
+  setStep(2);
+  document.getElementById('postsWrap').innerHTML='';
+  document.getElementById('results').style.display='block';
+  document.getElementById('resTitle').textContent=`${brand} — ${posts.length} posts`;
+  posts.forEach((_,i)=>document.getElementById('postsWrap').insertAdjacentHTML('beforeend',renderCard(i,null,true)));
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+
+  // Upload refs
+  let refUrls=[];
+  const activeRefs=refImages.filter(Boolean);
+  if(activeRefs.length&&fKey){
+    for(const b64 of activeRefs){
+      try{const u=await uploadToFal(fKey,b64);if(u)refUrls.push(u);}catch(e){console.warn('ref upload:',e);}
+    }
+  }
+
+  let done=0;
+  for(let b=0;b<posts.length;b+=3){
+    const batch=posts.slice(b,b+3).map((_,bi)=>{
+      const i=b+bi;
+      return genImage(fKey,posts[i].image_prompt,refUrls).then(url=>{
+        postImages[i]=url; done++;
+        document.getElementById('imgCount').textContent=done;
+        updateImg(i,url);
+      }).catch(e=>{
+        console.error('img '+i,e); done++;
+        document.getElementById('imgCount').textContent=done;
+        updateImgErr(i,e.message);
+      });
+    });
+    await Promise.all(batch);
+  }
+
+  // Step 3 — Save
+  setStep(3);
+  saveCampaign(brand,posts,[...postImages]);
+  setTimeout(()=>{document.getElementById('progressWrap').style.display='none';},800);
+  resetBtn(true);
+}
+
+// ── Image Generation ──
+async function uploadToFal(fKey,b64){
+  const {fal}=await import('https://esm.sh/@fal-ai/client');
+  fal.config({credentials:fKey});
+  const arr=b64.split(','),mime=arr[0].match(/:(.*?);/)[1];
+  const bstr=atob(arr[1]),u8=new Uint8Array(bstr.length);
+  for(let i=0;i<bstr.length;i++)u8[i]=bstr.charCodeAt(i);
+  return await fal.storage.upload(new File([new Blob([u8],{type:mime})],'ref.jpg',{type:mime}));
+}
+
+async function genImage(fKey,prompt,refUrls){
+  const {fal}=await import('https://esm.sh/@fal-ai/client');
+  fal.config({credentials:fKey});
+  const hasRef=refUrls&&refUrls.length>0;
+  if(hasRef){
+    const r=await fal.subscribe('fal-ai/flux-kontext/dev',{input:{prompt,image_url:refUrls[0],image_size:imageSize,num_inference_steps:28,guidance_scale:3.5,num_images:1}});
+    return r.data.images[0].url;
+  } else {
+    const r=await fal.subscribe('fal-ai/flux/dev',{input:{prompt,image_size:imageSize,num_inference_steps:28,guidance_scale:3.5,num_images:1,enable_safety_checker:true}});
+    return r.data.images[0].url;
+  }
+}
+
+// ── Regenerate individual post ──
+async function regenPost(i){
+  const fKey=savedFalKey||document.getElementById('falKey').value.trim();
+  const aKey=savedAnthropicKey||document.getElementById('anthropicKey').value.trim();
+  if(!fKey||!aKey){alert('Introduce tus API Keys primero.');return;}
+  const btn=document.getElementById('regen'+i);
+  btn.disabled=true;btn.innerHTML='<span class="spin-sm"></span>';
+  updateImgLoading(i);
+
+  // Regen copy
+  try {
+    const p=posts[i];
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':aKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:600,messages:[{role:'user',content:`Generate a new variation of this social media post for ${p.dia}. Keep the same format (${p.formato}) and network but create completely different copy and visual description. Return ONLY a JSON object (no backticks): {"copy":"new copy in Spanish","idea_visual":"new visual description in Spanish","image_prompt":"new detailed English FLUX Dev prompt","hashtags":["t1","t2","t3","t4","t5"]}`}]})
+    });
+    const d=await res.json();
+    const raw=d.content.map(b=>b.text||'').join('').trim().replace(/```json|```/g,'').trim();
+    const upd=JSON.parse(raw);
+    posts[i]={...posts[i],...upd};
+    document.getElementById('copy'+i).textContent=upd.copy;
+    document.getElementById('visual'+i).textContent=upd.idea_visual;
+    document.getElementById('tags'+i).innerHTML=(upd.hashtags||[]).map(h=>`<span class="htag">#${h.replace('#','')}</span>`).join('');
+  } catch(e){console.error('regen copy',e);}
+
+  // Regen image
+  try {
+    const url=await genImage(fKey,posts[i].image_prompt,[]);
+    postImages[i]=url; updateImg(i,url);
+  } catch(e){updateImgErr(i,e.message);}
+
+  btn.disabled=false;
+  btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+}
+
+// ── Card Render ──
+function renderCard(i,url,loading){
+  const p=posts[i];
+  const fc=fmtClass(p?.formato||'');
+  const imgContent=loading
+    ?`<div class="pimg-ph"><div class="spin-sm"></div><p style="font-size:11px;color:var(--muted2);margin-top:4px">Generando...</p></div>`
+    :url?`<img src="${url}" alt="post ${i}"/><div class="fmt-badge ${fc}">${p.formato}</div><a class="img-dl" href="${url}" download="post_${i+1}.jpg" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>`
+    :`<div class="pimg-ph"><p class="img-err">Error generando imagen</p></div>`;
+  return `<div class="post-card" id="card${i}">
+    <div class="pimg-wrap ${imageAspect}" id="imgwrap${i}">${imgContent}</div>
+    <div class="pbody">
+      <div class="pmeta">
+        <div class="day-tag">${p?.dia||''}</div>
+        <div class="time-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${p?.hora||''}</div>
+      </div>
+      <div class="pcopy" id="copy${i}" contenteditable="true" spellcheck="false" title="Haz clic para editar">${p?.copy||''}</div>
+      <p style="font-size:10px;color:var(--muted2);margin-bottom:8px;margin-top:-6px">✏️ Haz clic en el texto para editar</p>
+      <div class="pvisual" id="visual${i}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;margin-right:4px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>${p?.idea_visual||''}</div>
+      <div class="hashtags" id="tags${i}">${(p?.hashtags||[]).map(h=>`<span class="htag">#${h.replace('#','')}</span>`).join('')}</div>
+      <div class="pfoot">
+        <button class="btn-outline" id="regen${i}" onclick="regenPost(${i})" title="Regenerar este post">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button class="btn-outline" onclick="openMockup(${i})">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Mockup
+        </button>
+        <button class="btn-outline" id="cp${i}" onclick="copyPost(${i})">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAllCards(){
+  document.getElementById('postsWrap').innerHTML='';
+  posts.forEach((_,i)=>document.getElementById('postsWrap').insertAdjacentHTML('beforeend',renderCard(i,postImages[i]||null,false)));
+}
+
+function updateImg(i,url){
+  const w=document.getElementById('imgwrap'+i);if(!w)return;
+  const p=posts[i];const fc=fmtClass(p?.formato||'');
+  w.innerHTML=`<img src="${url}" alt="post ${i}"/><div class="fmt-badge ${fc}">${p.formato}</div><a class="img-dl" href="${url}" download="post_${i+1}.jpg" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>`;
+}
+function updateImgLoading(i){
+  const w=document.getElementById('imgwrap'+i);if(!w)return;
+  w.innerHTML=`<div class="pimg-ph"><div class="spin-sm"></div><p style="font-size:11px;color:var(--muted2);margin-top:4px">Generando...</p></div>`;
+}
+function updateImgErr(i,msg){
+  const w=document.getElementById('imgwrap'+i);if(!w)return;
+  w.innerHTML=`<div class="pimg-ph"><p class="img-err">${msg||'Error'}</p></div>`;
+}
+function fmtClass(f){f=(f||'').toLowerCase();if(f.includes('carrusel'))return 'fc';if(f.includes('reel'))return 'fr';if(f.includes('story'))return 'fs';return 'fp';}
+
+// ── Copy post ──
+function copyPost(i){
+  const copy=document.getElementById('copy'+i)?.textContent||posts[i]?.copy||'';
+  const p=posts[i];
+  const t=`${p.dia} — ${p.formato} — ${p.hora}\n\n${copy}\n\n📸 ${p.idea_visual}\n\n${(p.hashtags||[]).map(h=>'#'+h.replace('#','')).join(' ')}`;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=document.getElementById('cp'+i);
+    b.innerHTML='✓ Copiado';b.classList.add('ok');
+    setTimeout(()=>{b.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar';b.classList.remove('ok');},2000);
+  });
+}
+
+// ── Instagram Mockup ──
+function openMockup(i){
+  const p=posts[i];
+  const imgUrl=postImages[i];
+  const brand=document.getElementById('brandName').value.trim()||'Marca';
+  const initials=brand.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const copy=document.getElementById('copy'+i)?.textContent||p?.copy||'';
+  const tags=(p?.hashtags||[]).map(h=>'#'+h.replace('#','')).join(' ');
+  const aspect=imageAspect==='vert'?'vert':'';
+
+  document.getElementById('mockupScreen').innerHTML=`
+    <div class="ig-header">
+      <div class="ig-avatar">${initials}</div>
+      <div class="ig-name">${brand.toLowerCase().replace(/ /g,'_')}</div>
+      <div class="ig-more">···</div>
+    </div>
+    <div class="ig-img ${aspect}">${imgUrl?`<img src="${imgUrl}" alt="post"/>`:`<div style="width:100%;height:100%;background:#111;display:flex;align-items:center;justify-content:center;font-size:11px;color:#444">Sin imagen</div>`}</div>
+    <div class="ig-actions">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path stroke="white" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </div>
+    <div class="ig-likes">${Math.floor(Math.random()*900)+100} Me gusta</div>
+    <div class="ig-copy"><strong>${brand.toLowerCase().replace(/ /g,'_')}</strong> ${copy}</div>
+    <div class="ig-tags">${tags}</div>
+    <div class="ig-time">Hace ${Math.floor(Math.random()*12)+1} horas</div>`;
+
+  document.getElementById('mockupModal').classList.add('open');
+}
+function closeMockup(e){if(e.target===document.getElementById('mockupModal'))closeMockupBtn();}
+function closeMockupBtn(){document.getElementById('mockupModal').classList.remove('open');}
+
+// ── Export TXT ──
+function exportTxt(){
+  if(!posts.length)return;
+  const txt=posts.map((p,i)=>{
+    const copy=document.getElementById('copy'+i)?.textContent||p.copy;
+    return `=== ${p.dia} — ${p.formato} — ${p.hora} ===\n\n${copy}\n\n📸 ${p.idea_visual}\n\n${(p.hashtags||[]).map(h=>'#'+h.replace('#','')).join(' ')}`;
+  }).join('\n\n---\n\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download='contenido_redes.txt';a.click();
+}
+
+// ── Export ZIP ──
+async function exportZip(){
+  if(!posts.length)return;
+  const btn=document.getElementById('zipBtn');
+  btn.disabled=true;btn.innerHTML='<span class="spin-sm"></span> Preparando...';
+  try {
+    const {default:JSZip}=await import('https://esm.sh/jszip');
+    const zip=new JSZip();
+    const folder=zip.folder('campaña');
+    let txt='';
+    for(let i=0;i<posts.length;i++){
+      const p=posts[i];
+      const copy=document.getElementById('copy'+i)?.textContent||p.copy;
+      txt+=`=== ${p.dia} — ${p.formato} — ${p.hora} ===\n\n${copy}\n\n📸 ${p.idea_visual}\n\n${(p.hashtags||[]).map(h=>'#'+h.replace('#','')).join(' ')}\n\n---\n\n`;
+      if(postImages[i]){
+        try{
+          const r=await fetch(postImages[i]);
+          const blob=await r.blob();
+          folder.file(`${String(i+1).padStart(2,'0')}_${p.dia.toLowerCase()}.jpg`,blob);
+        }catch(e){console.warn('zip img',i,e);}
+      }
+    }
+    folder.file('contenido.txt',txt);
+    const blob=await zip.generateAsync({type:'blob'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='campaña_redes.zip';a.click();
+  } catch(e){alert('Error ZIP: '+e.message);}
+  btn.disabled=false;
+  btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Exportar ZIP';
+}
+
+// ── Helpers ──
+function showErr(msg){const b=document.getElementById('errBox');b.textContent=msg;b.style.display='block';}
+function resetBtn(done){
+  const btn=document.getElementById('genBtn');btn.disabled=false;
+  btn.innerHTML=done
+    ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Regenerar campaña'
+    :'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg> Generar semana de contenido';
+  document.getElementById('progressWrap').style.display='none';
+}
+
+init();
+</script>
+</body>
+</html>
